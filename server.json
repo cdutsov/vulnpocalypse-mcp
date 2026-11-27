@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ch.vulnpocalypse/vulnpocalypse",
+  "title": "Vulnpocalypse",
+  "description": "Known vulnerabilities and unsafe settings of Linux servers, with fix commands. Needs an account.",
+  "version": "1.1.2",
+  "websiteUrl": "https://vulnpocalypse.ch/guides/mcp-server",
+  "repository": {
+    "url": "https://github.com/cdutsov/vulnpocalypse-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://vulnpocalypse.ch/static/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://vulnpocalypse.ch/static/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://vulnpocalypse.ch/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://vulnpocalypse.ch/api/v1/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "API key of scope api from https://vulnpocalypse.ch/dashboard/keys",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

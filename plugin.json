@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vulnpocalypse",
+  "version": "1.1.2",
+  "description": "Known vulnerabilities and unsafe settings of Linux servers, with fix commands. Needs an account.",
+  "author": {"name": "Vulnpocalypse", "url": "https://vulnpocalypse.ch"},
+  "homepage": "https://vulnpocalypse.ch/guides/mcp-server",
+  "repository": "https://github.com/cdutsov/vulnpocalypse-mcp",
+  "keywords": ["security", "vulnerabilities", "cve", "linux", "servers", "sbom"]
+}
