@@ -3,18 +3,18 @@
 <img src="logo.png" alt="Vulnpocalypse" width="96" align="right">
 
 A hosted security audit for self-managed Linux servers, with an MCP server. AI assistants connected to it install
-the Vulnpocalypse agent on a server, run the checks and read the findings of each server, each with the command
+the Vulnpocalypse collector on a server, run the checks and read the findings of each server, each with the command
 that fixes it.
 
-The agent sends the package lists of the host, of the images of the running containers and of app directories,
+The collector sends the package lists of the host, of the images of the running containers and of app directories,
 and the results of local checks (SSH, updates, firewall, Docker, accounts), once a day. Vulnpocalypse matches the
 packages against vulnerability databases (CVE List, CISA KEV, EPSS, the Trivy databases) and ranks the findings,
 known exploited first.
 
 This repository holds the documentation and the registry entry of the hosted server at
 `https://vulnpocalypse.ch/mcp` (sign-in) and `https://vulnpocalypse.ch/api/v1/mcp` (API key). The MCP server
-itself does not need an install. The source of the agent is in
-[cdutsov/vulnpocalypse-agent](https://github.com/cdutsov/vulnpocalypse-agent) (Apache-2.0).
+itself does not need an install. The source of the collector is in
+[cdutsov/vulnpocalypse-collector](https://github.com/cdutsov/vulnpocalypse-collector) (Apache-2.0).
 
 - Website: https://vulnpocalypse.ch
 - Setup guide: https://vulnpocalypse.ch/guides/mcp-server
@@ -80,11 +80,11 @@ separate key for each assistant, so that you can revoke it on its own.
 
 | Tool | Arguments | Answer |
 |---|---|---|
-| `install_agent` | `server_name`, `mode` (docker or binary), `paths`, `images` | the command that downloads `install.sh`, checks its SHA-256 sum and runs it with an agent key on standard input |
-| `run_checks` | `server` or `domain` | for a server, the command that runs the agent now; for a verified domain, the TLS, HTTP and DNS checks start on the service |
+| `install_collector` | `server_name`, `mode` (docker or binary), `paths`, `images` | the command that downloads `install.sh`, checks its SHA-256 sum and runs it with a collector key on standard input |
+| `run_checks` | `server` or `domain` | for a server, the command that runs the collector now; for a verified domain, the TLS, HTTP and DNS checks start on the service |
 | `get_results` | none, `server` or `domain`; `severity`, `kev`, `fixable`, `place`, `limit`, `offset` | the servers and domains of the account, or the fix commands, failing checks and findings of one server, or the check results of a domain |
 
-The tools do not reach your servers. `install_agent` and `run_checks` answer with commands that the assistant runs
+The tools do not reach your servers. `install_collector` and `run_checks` answer with commands that the assistant runs
 in its own shell after you approve them, or shows to you.
 
 ## Example questions
@@ -98,7 +98,7 @@ in its own shell after you approve them, or shows to you.
 ## What the assistant can do
 
 With a sign-in or a key of scope api, the assistant reads the servers, findings, check results and domains of the
-account, makes the agent key named MCP for `install_agent`, and starts the checks of verified domains. It cannot
+account, makes the collector key named MCP for `install_collector`, and starts the checks of verified domains. It cannot
 change the plan, delete a server, accept a finding or change alerts. A password change, or "log out all other
 sessions" on the account page, also logs out the connected apps.
 

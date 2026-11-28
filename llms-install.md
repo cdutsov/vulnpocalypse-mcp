@@ -17,5 +17,5 @@ Vulnpocalypse is a hosted remote MCP server. There is nothing to download, build
 Do not write the key into files that are shared or committed; use an environment variable or the secret store of
 the client where it has one.
 
-To install the agent on a server, call `install_agent` with the host name of the server, show the user the command
+To install the collector on a server, call `install_collector` with the host name of the server, show the user the command
 it returns, and run it on that server only after the user agrees.
