@@ -82,7 +82,7 @@ separate key for each assistant, so that you can revoke it on its own.
 |---|---|---|
 | `install_collector` | `server_name`, `mode` (docker or binary), `paths`, `images` | the command that downloads `install.sh`, checks its SHA-256 sum and runs it with a collector key on standard input |
 | `run_checks` | `server` or `domain` | for a server, the command that runs the collector now; for a verified domain, the TLS, HTTP and DNS checks start on the service |
-| `get_results` | none, `server` or `domain`; `severity`, `kev`, `fixable`, `place`, `limit`, `offset` | the servers and domains of the account, or the fix commands, failing checks and findings of one server, or the check results of a domain |
+| `get_results` | none, `server` or `domain`; `severity`, `kev`, `fixable`, `place`, `limit`, `offset` | the servers and domains of the account, or the fix commands, failing checks and findings of one server, or the check results of a domain. Findings come known exploited first; within a rank, code on a public port first. Each finding says where its code runs (`runs`: public, local, setuid, running, idle) and names the units to restart when its fixed package is installed and the old files still run (`restart`) |
 
 The tools do not reach your servers. `install_collector` and `run_checks` answer with commands that the assistant runs
 in its own shell after you approve them, or shows to you.
